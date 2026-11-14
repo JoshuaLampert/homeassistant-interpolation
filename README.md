@@ -1,6 +1,6 @@
 # Cubic Spline Interpolation for Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom-orange.svg)](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
 [![License: MIT](https://img.shields.io/badge/License-MIT-success.svg)](https://opensource.org/licenses/MIT)
 
 Home Assistant integration performing cubic spline interpolation.
@@ -16,18 +16,26 @@ This custom integration provides a sensor that performs cubic spline interpolati
 - Automatically updates when the source entity changes
 - Validates input data (x values must be strictly increasing)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### HACS (Recommended)
+### Marketplace (Recommended)
 
-1. Open HACS in your Home Assistant instance
-2. Click on "Integrations"
-3. Click the three dots in the top right corner and select "Custom repositories"
-4. Add `https://github.com/JoshuaLampert/homeassistant-interpolation` as an integration
-5. Click "Install" on the Interpolation integration
-6. Restart Home Assistant
-7. Add the configuration to your `configuration.yaml`
-8. Restart Home Assistant again or reload YAML configuration via Developer Tools → YAML → Reload "All YAML configuration"
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=JoshuaLampert&repository=homeassistant-interpolation&category=integration)
+
+1. Go to Settings → Marketplace
+2. Select "Add from link" in the upper-right corner, enter
+   `https://github.com/JoshuaLampert/homeassistant-interpolation`, and select "Add"
+3. Open "Interpolation" and select "Install"
+4. Add the configuration to your `configuration.yaml`
+5. Restart Home Assistant
+
+Adding a repository by link requires a GitHub connection. If you are not connected yet, go to
+Settings → Devices & services → Marketplace → ⋮ → Reconfigure.
+
+On Home Assistant 2026.10 or older, add this repository in HACS as a custom repository of type
+Integration instead, download the integration, restart Home Assistant, and then add the configuration
+as described below.
 
 ### Manual Installation
 
@@ -35,6 +43,7 @@ This custom integration provides a sensor that performs cubic spline interpolati
 2. Restart Home Assistant
 3. Add the configuration to your `configuration.yaml`
 4. Restart Home Assistant again or reload YAML configuration via Developer Tools → YAML → Reload "All YAML configuration"
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
