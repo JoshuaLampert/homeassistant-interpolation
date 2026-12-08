@@ -10,11 +10,15 @@
 
 2. Restart Home Assistant
 
-3. Add configuration to `configuration.yaml`
+3. Create a sensor in the UI or in YAML
 
-4. Restart Home Assistant again or reload YAML configuration via Developer Tools → YAML → Reload "All YAML configuration"
+## UI Configuration
 
-## Basic Configuration
+Go to Settings → Devices & services → Helpers, select "Create helper", and choose "Interpolation".
+
+## YAML Configuration
+
+Add the sensor to `configuration.yaml` and restart Home Assistant:
 
 ```yaml
 sensor:
@@ -182,7 +186,7 @@ sensor:
 3. **Strictly increasing**: X values must be in ascending order with no duplicates
 4. **Extrapolation**: The sensor works outside your data range, but accuracy decreases
 5. **Unique IDs**: Use unique_id for entity customization in the UI
-6. **Boundary conditions**: Use `natural` for linear extrapolation, `clamped` for flat endpoints, or `periodic` for repeating patterns
+6. **Boundary conditions**: Use `natural` for zero curvature at the endpoints, `clamped` for zero slope at the endpoints, or `periodic` for repeating patterns
 
 ## Next Steps
 

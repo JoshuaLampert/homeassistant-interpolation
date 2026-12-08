@@ -15,6 +15,7 @@ This custom integration provides a sensor that performs cubic spline interpolati
 - Supports arbitrary number of data points (minimum 2)
 - Automatically updates when the source entity changes
 - Validates input data (x values must be strictly increasing)
+- Can be set up in the UI or in YAML
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -27,27 +28,40 @@ This custom integration provides a sensor that performs cubic spline interpolati
 2. Select "Add from link" in the upper-right corner, enter
    `https://github.com/JoshuaLampert/homeassistant-interpolation`, and select "Add"
 3. Open "Interpolation" and select "Install"
-4. Add the configuration to your `configuration.yaml`
-5. Restart Home Assistant
+4. Restart Home Assistant
+5. Create a sensor as described in [Configuration](#configuration)
 
 Adding a repository by link requires a GitHub connection. If you are not connected yet, go to
 Settings → Devices & services → Marketplace → ⋮ → Reconfigure.
 
 On Home Assistant 2026.10 or older, add this repository in HACS as a custom repository of type
-Integration instead, download the integration, restart Home Assistant, and then add the configuration
-as described below.
+Integration instead, download the integration, restart Home Assistant, and then create a sensor as
+described below. Home Assistant 2026.8 or newer is required.
 
 ### Manual Installation
 
 1. Copy the `custom_components/interpolation` directory to your Home Assistant's `custom_components` directory
 2. Restart Home Assistant
-3. Add the configuration to your `configuration.yaml`
-4. Restart Home Assistant again or reload YAML configuration via Developer Tools → YAML → Reload "All YAML configuration"
+3. Create a sensor as described in [Configuration](#configuration)
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
-The following provides an example configuration:
+### UI
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=interpolation)
+
+1. Go to Settings → Devices & services → Helpers
+2. Select "Create helper" and choose "Interpolation"
+3. Select the source entity and add your data points
+
+All settings except the name can be changed later in the options of the helper. Sensors configured in
+YAML keep working, but are not imported into the UI.
+
+### YAML
+
+Add the sensor to your `configuration.yaml` and restart Home Assistant. The following provides an
+example configuration:
 
 ```yaml
 sensor:
@@ -59,7 +73,7 @@ sensor:
     unit_of_measurement: "°C"
 ```
 
-### Configuration Variables
+#### Configuration Variables
 
 - **source_entity** (required): The entity ID of the numeric sensor to use as the x value
 - **x_values** (required): List of x values for interpolation (must be strictly increasing)
@@ -131,7 +145,7 @@ Available boundary conditions:
 
 - **not-a-knot** (default): The first and second segments at each end are the same polynomial. This is a good default when you don't have specific requirements for the endpoints. It produces natural-looking curves.
 
-- **natural**: The second derivative at both endpoints is zero. This creates a curve that "straightens out" at the ends, which is useful when you expect the function to become linear beyond your data range.
+- **natural**: The second derivative at both endpoints is zero. This creates a curve that "straightens out" towards the ends. Beyond the data range, the cubic polynomial of the first or last segment is continued, so the extrapolation is in general not linear.
 
 - **clamped**: The first derivative at both endpoints is zero. This means the curve has zero slope at the ends, creating a "flat" approach to the endpoints. Useful when you know the rate of change should be zero at the boundaries.
 

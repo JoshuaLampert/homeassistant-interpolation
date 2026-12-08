@@ -1,34 +1,33 @@
 """The Interpolation integration."""
-import logging
-
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device import async_entity_id_to_device_id
+from homeassistant.helpers.helper_integration import async_handle_source_entity_changes
 
-_LOGGER = logging.getLogger(__name__)
-
-DOMAIN = "interpolation"
-PLATFORMS = [Platform.SENSOR]
-
-
-async def async_setup(hass: HomeAssistant, config: dict) -> bool:
-    """Set up the Interpolation component."""
-    hass.data.setdefault(DOMAIN, {})
-    
-    if DOMAIN not in config:
-        return True
-    
-    # Set up platforms
-    await hass.helpers.discovery.async_load_platform(
-        Platform.SENSOR, DOMAIN, {}, config
-    )
-    
-    return True
+from .const import CONF_SOURCE_ENTITY, PLATFORMS
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Interpolation from a config entry."""
-    hass.data.setdefault(DOMAIN, {})
+    source_entity = entry.options[CONF_SOURCE_ENTITY]
+
+    def set_source_entity(source_entity_id: str) -> None:
+        """Follow the source entity when its entity ID changes."""
+        hass.config_entries.async_update_entry(
+            entry, options={**entry.options, CONF_SOURCE_ENTITY: source_entity_id}
+        )
+        hass.config_entries.async_schedule_reload(entry.entry_id)
+
+    entry.async_on_unload(
+        async_handle_source_entity_changes(
+            hass,
+            helper_config_entry_id=entry.entry_id,
+            set_source_entity_id_or_uuid=set_source_entity,
+            source_device_id=async_entity_id_to_device_id(hass, source_entity),
+            source_entity_id_or_uuid=source_entity,
+        )
+    )
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
