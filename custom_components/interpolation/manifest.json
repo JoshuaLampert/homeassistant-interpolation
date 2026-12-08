@@ -1,6 +1,7 @@
 {
   "domain": "interpolation",
   "name": "Interpolation",
+  "categories": ["helpers.calculate_value"],
   "codeowners": ["@JoshuaLampert"],
   "config_flow": true,
   "documentation": "https://github.com/JoshuaLampert/homeassistant-interpolation",

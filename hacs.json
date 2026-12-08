@@ -1,7 +1,4 @@
 {
   "name": "Interpolation",
-  "content_in_root": false,
-  "filename": "interpolation",
-  "render_readme": true,
   "homeassistant": "2026.8.0"
 }
