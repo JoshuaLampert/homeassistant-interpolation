@@ -2,7 +2,7 @@
   "domain": "interpolation",
   "name": "Interpolation",
   "codeowners": ["@JoshuaLampert"],
-  "config_flow": false,
+  "config_flow": true,
   "documentation": "https://github.com/JoshuaLampert/homeassistant-interpolation",
   "integration_type": "helper",
   "iot_class": "calculated",

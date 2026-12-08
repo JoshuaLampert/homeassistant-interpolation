@@ -8,26 +8,32 @@ import voluptuous as vol
 from scipy.interpolate import CubicSpline
 
 from homeassistant.components.sensor import PLATFORM_SCHEMA, SensorEntity
-from homeassistant.const import CONF_NAME, CONF_UNIQUE_ID
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_NAME, CONF_UNIQUE_ID, CONF_UNIT_OF_MEASUREMENT
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.device import async_entity_id_to_device
+from homeassistant.helpers.entity_platform import (
+    AddConfigEntryEntitiesCallback,
+    AddEntitiesCallback,
+)
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from .const import (
+    BOUNDARY_CONDITIONS,
+    CONF_BOUNDARY_CONDITION,
+    CONF_DATA_POINTS,
+    CONF_SOURCE_ENTITY,
+    CONF_X,
+    CONF_X_VALUES,
+    CONF_Y,
+    CONF_Y_VALUES,
+    DEFAULT_BOUNDARY_CONDITION,
+    DEFAULT_NAME,
+)
+
 _LOGGER = logging.getLogger(__name__)
-
-CONF_SOURCE_ENTITY = "source_entity"
-CONF_X_VALUES = "x_values"
-CONF_Y_VALUES = "y_values"
-CONF_UNIT_OF_MEASUREMENT = "unit_of_measurement"
-CONF_BOUNDARY_CONDITION = "boundary_condition"
-
-DEFAULT_NAME = "Interpolation"
-DEFAULT_BOUNDARY_CONDITION = "not-a-knot"
-
-# Valid boundary condition types for cubic spline
-BOUNDARY_CONDITIONS = ["not-a-knot", "periodic", "clamped", "natural"]
 
 PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
     {
@@ -81,6 +87,27 @@ async def async_setup_platform(
         [InterpolationSensor(name, source_entity, x_values, y_values, unique_id, unit_of_measurement, boundary_condition)],
         True,
     )
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    """Set up the Interpolation sensor from a config entry."""
+    options = entry.options
+    sensor = InterpolationSensor(
+        entry.title,
+        options[CONF_SOURCE_ENTITY],
+        [point[CONF_X] for point in options[CONF_DATA_POINTS]],
+        [point[CONF_Y] for point in options[CONF_DATA_POINTS]],
+        entry.entry_id,
+        options.get(CONF_UNIT_OF_MEASUREMENT),
+        options[CONF_BOUNDARY_CONDITION],
+    )
+    # Show the sensor on the device page of its source entity
+    sensor.device_entry = async_entity_id_to_device(hass, options[CONF_SOURCE_ENTITY])
+    async_add_entities([sensor])
 
 
 class InterpolationSensor(SensorEntity):

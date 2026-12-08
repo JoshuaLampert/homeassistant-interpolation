@@ -76,6 +76,9 @@ ensuring continuous first and second derivatives.
 
 ## Component Interaction
 
+Sensors created in the UI are set up from their config entry by `async_setup_entry()` in `__init__.py`
+and `sensor.py`. Sensors configured in YAML are set up as follows:
+
 ```
 ┌────────────────────┐
 │  configuration.yaml│
@@ -86,13 +89,6 @@ ensuring continuous first and second derivatives.
 │      ...           │
 └─────────┬──────────┘
           │ Loaded at startup
-          ▼
-┌─────────────────────────────────────┐
-│  __init__.py                        │
-│  - async_setup()                    │
-│  - Registers sensor platform        │
-└─────────┬───────────────────────────┘
-          │
           ▼
 ┌─────────────────────────────────────┐
 │  sensor.py                          │

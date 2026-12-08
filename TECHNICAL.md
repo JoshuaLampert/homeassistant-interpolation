@@ -10,9 +10,8 @@ This Home Assistant integration implements cubic spline interpolation using scip
 #### Components
 
 1. **`__init__.py`** - Integration setup and entry point
-   - Registers the sensor platform
-   - Handles async setup
-   - Manages domain data
+   - Sets up and unloads config entries
+   - Follows changes of the source entity's ID and device
 
 2. **`sensor.py`** - Core interpolation sensor implementation
    - Defines configuration schema
@@ -20,12 +19,18 @@ This Home Assistant integration implements cubic spline interpolation using scip
    - Creates and manages interpolation sensor entities
    - Handles state updates from source entity
 
-3. **`manifest.json`** - Integration metadata
+3. **`config_flow.py`** - UI configuration
+   - Defines the forms to create and edit a sensor
+   - Validates and sorts the data points
+
+4. **`const.py`** - Shared constants
+
+5. **`manifest.json`** - Integration metadata
    - Declares scipy dependency
    - Specifies IoT class as "calculated"
    - Provides integration information
 
-4. **`strings.json`** - Localization strings
+6. **`translations/`** - Localization strings
    - UI text for configuration
 
 ### Cubic Spline Interpolation
@@ -51,7 +56,7 @@ The integration supports four boundary condition types:
 
 ### Configuration
 
-The sensor is configured via YAML in `configuration.yaml`:
+The sensor is configured in the UI (as a helper) or via YAML in `configuration.yaml`:
 
 ```yaml
 sensor:
@@ -72,6 +77,9 @@ The integration validates:
 2. **Minimum points**: At least 2 data points required
 3. **Monotonicity**: x_values must be strictly increasing
 4. **Entity ID**: source_entity must be a valid entity ID
+
+In the UI, data points are entered as (x, y) pairs and sorted by x, so only duplicate x values are
+rejected. The UI also checks that the first and last y value agree for the periodic boundary condition.
 
 ### Sensor Behavior
 
@@ -122,8 +130,7 @@ Examples:
 
 #### Platform Type
 - Implements as a sensor platform (read-only)
-- No config flow (YAML configuration only)
-- No persistent storage required
+- Config entries created in the UI or YAML configuration
 
 #### Dependencies
 - scipy >= 1.7.0 (for CubicSpline)
@@ -137,6 +144,13 @@ Examples:
 
 ### Testing
 
+Run the automated tests with Python 3.14.2 or newer:
+
+```shell
+pip install -r requirements_test.txt
+pytest
+```
+
 The implementation has been tested for:
 - Validation logic (length, minimum points, monotonicity)
 - Linear interpolation accuracy
@@ -148,7 +162,6 @@ The implementation has been tested for:
 ### Future Enhancements
 
 Possible improvements:
-- Config flow UI for easier setup
 - Additional interpolation methods (linear, quadratic)
 - Boundary condition options (natural, clamped, periodic)
 - Smoothing parameter for noisy data
@@ -159,7 +172,6 @@ Possible improvements:
 
 Current limitations:
 - Only 1D interpolation (x -> y)
-- YAML configuration only (no UI)
 - No input validation for numeric source entity
 - Extrapolation may produce unexpected results far from data range
 

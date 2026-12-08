@@ -1,0 +1,2 @@
+pytest-homeassistant
+scipy>=1.7.0

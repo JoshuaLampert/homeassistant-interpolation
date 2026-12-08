@@ -1,0 +1,71 @@
+{
+  "title": "Interpolation",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Interpolationssensor erstellen",
+        "description": "Erstelle einen Sensor, der den Wert einer anderen Entität anhand einer glatten Kurve durch deine Datenpunkte umrechnet. Füge mindestens zwei Datenpunkte mit unterschiedlichen x-Werten hinzu. Die Reihenfolge spielt keine Rolle.",
+        "data": {
+          "name": "Name",
+          "source_entity": "Quellentität",
+          "data_points": "Datenpunkte",
+          "boundary_condition": "Randbedingung",
+          "unit_of_measurement": "Maßeinheit"
+        },
+        "data_description": {
+          "source_entity": "Entität, die den x-Wert liefert.",
+          "boundary_condition": "Verhalten der Kurve am ersten und letzten Datenpunkt."
+        }
+      }
+    },
+    "error": {
+      "not_enough_data_points": "Füge mindestens zwei Datenpunkte hinzu.",
+      "duplicate_x_values": "Jeder x-Wert darf nur einmal vorkommen.",
+      "not_periodic": "Bei der periodischen Randbedingung müssen der erste und der letzte Datenpunkt denselben y-Wert haben."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Füge mindestens zwei Datenpunkte mit unterschiedlichen x-Werten hinzu. Die Reihenfolge spielt keine Rolle.",
+        "data": {
+          "source_entity": "Quellentität",
+          "data_points": "Datenpunkte",
+          "boundary_condition": "Randbedingung",
+          "unit_of_measurement": "Maßeinheit"
+        },
+        "data_description": {
+          "source_entity": "Entität, die den x-Wert liefert.",
+          "boundary_condition": "Verhalten der Kurve am ersten und letzten Datenpunkt."
+        }
+      }
+    },
+    "error": {
+      "not_enough_data_points": "Füge mindestens zwei Datenpunkte hinzu.",
+      "duplicate_x_values": "Jeder x-Wert darf nur einmal vorkommen.",
+      "not_periodic": "Bei der periodischen Randbedingung müssen der erste und der letzte Datenpunkt denselben y-Wert haben."
+    }
+  },
+  "selector": {
+    "boundary_condition": {
+      "options": {
+        "not-a-knot": "Not-a-knot (Standard)",
+        "natural": "Natürlich (keine Krümmung an den Enden)",
+        "clamped": "Eingespannt (Steigung null an den Enden)",
+        "periodic": "Periodisch"
+      }
+    },
+    "data_points": {
+      "fields": {
+        "x": {
+          "name": "x-Wert (Eingabe)",
+          "overview_label": "x = {value}"
+        },
+        "y": {
+          "name": "y-Wert (Ausgabe)",
+          "overview_label": "y = {value}"
+        }
+      }
+    }
+  }
+}

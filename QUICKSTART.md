@@ -10,11 +10,15 @@
 
 2. Restart Home Assistant
 
-3. Add configuration to `configuration.yaml`
+3. Create a sensor in the UI or in YAML
 
-4. Restart Home Assistant again or reload YAML configuration via Developer Tools → YAML → Reload "All YAML configuration"
+## UI Configuration
 
-## Basic Configuration
+Go to Settings → Devices & services → Helpers, select "Create helper", and choose "Interpolation".
+
+## YAML Configuration
+
+Add the sensor to `configuration.yaml` and restart Home Assistant:
 
 ```yaml
 sensor:

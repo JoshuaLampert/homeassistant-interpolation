@@ -1,0 +1,71 @@
+{
+  "title": "Interpolation",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Create interpolation sensor",
+        "description": "Create a sensor that maps the value of another entity along a smooth curve through your data points. Add at least two data points with different x values. Their order does not matter.",
+        "data": {
+          "name": "Name",
+          "source_entity": "Source entity",
+          "data_points": "Data points",
+          "boundary_condition": "Boundary condition",
+          "unit_of_measurement": "Unit of measurement"
+        },
+        "data_description": {
+          "source_entity": "Entity that provides the x value.",
+          "boundary_condition": "How the curve behaves at the first and last data point."
+        }
+      }
+    },
+    "error": {
+      "not_enough_data_points": "Add at least two data points.",
+      "duplicate_x_values": "Each x value can only be used once.",
+      "not_periodic": "With the periodic boundary condition, the first and last data point must have the same y value."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Add at least two data points with different x values. Their order does not matter.",
+        "data": {
+          "source_entity": "Source entity",
+          "data_points": "Data points",
+          "boundary_condition": "Boundary condition",
+          "unit_of_measurement": "Unit of measurement"
+        },
+        "data_description": {
+          "source_entity": "Entity that provides the x value.",
+          "boundary_condition": "How the curve behaves at the first and last data point."
+        }
+      }
+    },
+    "error": {
+      "not_enough_data_points": "Add at least two data points.",
+      "duplicate_x_values": "Each x value can only be used once.",
+      "not_periodic": "With the periodic boundary condition, the first and last data point must have the same y value."
+    }
+  },
+  "selector": {
+    "boundary_condition": {
+      "options": {
+        "not-a-knot": "Not-a-knot (default)",
+        "natural": "Natural (zero curvature at the ends)",
+        "clamped": "Clamped (zero slope at the ends)",
+        "periodic": "Periodic"
+      }
+    },
+    "data_points": {
+      "fields": {
+        "x": {
+          "name": "x value (input)",
+          "overview_label": "x = {value}"
+        },
+        "y": {
+          "name": "y value (output)",
+          "overview_label": "y = {value}"
+        }
+      }
+    }
+  }
+}
