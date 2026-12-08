@@ -48,7 +48,7 @@ The integration supports four boundary condition types:
 
 1. **not-a-knot** (default): The first and second segments at each end use the same polynomial. This is the most general-purpose option and produces natural-looking curves without making assumptions about endpoint behavior.
 
-2. **natural**: The second derivative at both endpoints is zero. This creates a curve that "straightens out" at the ends, which is useful when you expect the function to become linear beyond your data range.
+2. **natural**: The second derivative at both endpoints is zero. This creates a curve that "straightens out" towards the ends. Beyond the data range, the cubic polynomial of the first or last segment is continued, so the extrapolation is in general not linear.
 
 3. **clamped**: The first derivative at both endpoints is zero. This means the curve has zero slope at the ends, creating a "flat" approach to the endpoints.
 

@@ -145,7 +145,7 @@ Available boundary conditions:
 
 - **not-a-knot** (default): The first and second segments at each end are the same polynomial. This is a good default when you don't have specific requirements for the endpoints. It produces natural-looking curves.
 
-- **natural**: The second derivative at both endpoints is zero. This creates a curve that "straightens out" at the ends, which is useful when you expect the function to become linear beyond your data range.
+- **natural**: The second derivative at both endpoints is zero. This creates a curve that "straightens out" towards the ends. Beyond the data range, the cubic polynomial of the first or last segment is continued, so the extrapolation is in general not linear.
 
 - **clamped**: The first derivative at both endpoints is zero. This means the curve has zero slope at the ends, creating a "flat" approach to the endpoints. Useful when you know the rate of change should be zero at the boundaries.
 
